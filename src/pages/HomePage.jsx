@@ -44,7 +44,7 @@ export function HomePage() {
       <section className="section container">
         <SectionIntro
           eyebrow="Layanan utama"
-          title="Tiga kategori utama untuk kebutuhan personal, pasangan, dan brand."
+          title="Empat kategori utama untuk kebutuhan personal, pasangan, dan brand."
           description="Setiap kategori dirancang dengan pendekatan visual yang rapi, hangat, dan tetap relevan dengan karakter acaranya."
         />
         <div className="category-grid">
@@ -85,10 +85,18 @@ export function HomePage() {
         <div className="pricing-preview-grid">
           {services.map((service) => (
             <article className="pricing-preview-card" key={service.slug}>
-              <span className="eyebrow">{service.name}</span>
-              <h3>{formatCurrency(service.startingPrice)}</h3>
+              <div className="pricing-preview-card__head">
+                <span className="eyebrow">{service.name}</span>
+                {service.badge ? <span className="pricing-preview-card__badge">{service.badge}</span> : null}
+              </div>
+              <div className="pricing-preview-card__price">
+                <span>Mulai dari</span>
+                <h3>{formatCurrency(service.startingPrice)}</h3>
+              </div>
               <p>{service.summary}</p>
-              <Link to="/pricing">Lihat detail harga</Link>
+              <Link className="pricing-preview-card__link" to="/pricing">
+                Lihat detail harga
+              </Link>
             </article>
           ))}
         </div>

@@ -13,10 +13,15 @@ export function PricingCard({ service }) {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="pricing-card__top">
-        {service.badge ? <span className="pricing-card__badge">{service.badge}</span> : null}
-        <span className="eyebrow">{service.name}</span>
-        <span className="pricing-card__label">Mulai dari</span>
-        <h3>{formatCurrency(service.startingPrice)}</h3>
+        <div className="pricing-card__header">
+          <span className="eyebrow">{service.name}</span>
+          {service.badge ? <span className="pricing-card__badge">{service.badge}</span> : null}
+        </div>
+        <div className="pricing-card__price-block">
+          <span className="pricing-card__label">Mulai dari</span>
+          <h3>{formatCurrency(service.startingPrice)}</h3>
+          <span className="pricing-card__price-note">Harga awal dan masih bisa disesuaikan dengan kebutuhan acara.</span>
+        </div>
         <p>{service.summary}</p>
       </div>
 
@@ -38,10 +43,16 @@ export function PricingCard({ service }) {
 
       <div className="pricing-card__addons">
         <span>Add-on populer</span>
-        <p>{service.addons.join(" | ")}</p>
+        <div className="pricing-card__tag-list">
+          {service.addons.map((addon) => (
+            <span className="pricing-card__tag" key={addon}>
+              {addon}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <Link className="button button--ghost" to="/contact">
+      <Link className="button button--ghost pricing-card__cta" to="/contact">
         {service.ctaLabel || "Cek ketersediaan"}
         <HiOutlineArrowRight />
       </Link>
